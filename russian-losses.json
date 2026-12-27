@@ -1,5 +1,24 @@
 [
   {
+    "date": "2026-12-27",
+    "sourceUri": "https://mod.gov.ua/news/bojovi-vtrati-voroga-na-27-grudnya-2026-roku",
+    "personnel": 1707751,
+    "tanks": 12619,
+    "afvs": 26563,
+    "artillery": 53934,
+    "airDefense": 1825,
+    "rocketSystems": 2363,
+    "unarmoredVehicles": 193998,
+    "fixedWingAircraft": 457,
+    "rotaryWingAircraft": 356,
+    "uavs": 656357,
+    "ugvs": 3430,
+    "ships": 36,
+    "submarines": 2,
+    "specialEquipment": 5068,
+    "missiles": 5397
+  },
+  {
     "date": "2026-12-26",
     "sourceUri": "https://mod.gov.ua/news/bojovi-vtrati-voroga-na-26-grudnya-2026-roku",
     "personnel": 1705641,
