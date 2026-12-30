@@ -161,7 +161,7 @@
       hoverDot.setAttribute("cx", cx); hoverDot.setAttribute("cy", cy);
       hoverDot.setAttribute("visibility", "visible");
       tip.style.display = "block";
-      tip.innerHTML = "<strong>" + (series[i].est ? "≈" : "") + fmtNum(series[i].v) + "</strong><span>" + fmtDate(series[i].date, "medium") + "</span>";
+      tip.innerHTML = "<strong>" + (series[i].est ? "≈" : "") + fmtNum(series[i].v) + "</strong> <span>" + fmtDate(series[i].date, "medium") + "</span>";
       var tipX = (cx / W) * rect.width;
       tip.style.left = Math.min(rect.width - 130, Math.max(0, tipX + 10)) + "px";
       tip.style.top = ((cy / H) * rect.height - 14) + "px";
