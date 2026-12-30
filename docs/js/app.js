@@ -92,6 +92,27 @@
     return ticks;
   }
 
+  function addAxis(svg, maxV, countV, W, H, padL, padR, padT, padB, data, n) {
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var grid = cssVar("--chart-grid"), text = cssVar("--chart-text");
+
+    niceTicks(maxV, countV).forEach(function (tv) {
+      var gy = padT + ih - (tv / (maxV || 1)) * ih;
+      svg.appendChild(svgEl("line", { x1: padL, x2: W - padR, y1: gy, y2: gy, stroke: grid }));
+      svg.appendChild(svgEl("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", fill: text, "font-size": 12 }, fmtCompact(tv)));
+    });
+
+    var nLabels = Math.min(5, data.length);
+    for (var k = 0; k < nLabels; k++) {
+      var i = Math.round((k / (nLabels - 1 || 1)) * (data.length - 1));
+      svg.appendChild(svgEl("text", {
+        x: padL + (i / Math.max(1, data.length - (n || 0))) * iw, y: H - 8,
+        "text-anchor": k === 0 ? "start" : k === nLabels - 1 ? "end" : "middle",
+        fill: text, "font-size": 12
+      }, fmtDate(data[i].date, "medium")));
+    }
+  }
+
   function areaChart(container, series) {
     container.innerHTML = "";
     if (!series.length) return;
@@ -111,21 +132,7 @@
         svgEl("stop", { offset: "0%", "stop-color": accent, "stop-opacity": 0.32 }),
         svgEl("stop", { offset: "100%", "stop-color": accent, "stop-opacity": 0.02 }))));
 
-    niceTicks(maxV).forEach(function (tv) {
-      var gy = y(tv);
-      svg.appendChild(svgEl("line", { x1: padL, x2: W - padR, y1: gy, y2: gy, stroke: grid, "stroke-width": 1 }));
-      svg.appendChild(svgEl("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", fill: text, "font-size": 12 }, fmtCompact(tv)));
-    });
-
-    var nLabels = Math.min(5, series.length);
-    for (var k = 0; k < nLabels; k++) {
-      var i = Math.round((k / (nLabels - 1 || 1)) * (series.length - 1));
-      svg.appendChild(svgEl("text", {
-        x: x(i), y: H - 8,
-        "text-anchor": k === 0 ? "start" : k === nLabels - 1 ? "end" : "middle",
-        fill: text, "font-size": 12
-      }, fmtDate(series[i].date, "medium")));
-    }
+    addAxis(svg, maxV, 4, W, H, padL, padR, padT, padB, series, 1);
 
     var dLine = series.map(function (pt, i) { return (i === 0 ? "M" : "L") + x(i).toFixed(1) + "," + y(pt.v).toFixed(1); }).join("");
     var dArea = dLine + "L" + x(series.length - 1).toFixed(1) + "," + y(0) + "L" + x(0).toFixed(1) + "," + y(0) + "Z";
@@ -191,11 +198,7 @@
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "class": "chart",
       style: { width: "100%", height: "auto", display: "block" } });
 
-    niceTicks(maxV, 3).forEach(function (tv) {
-      var gy = padT + ih - (tv / (maxV || 1)) * ih;
-      svg.appendChild(svgEl("line", { x1: padL, x2: W - padR, y1: gy, y2: gy, stroke: grid }));
-      svg.appendChild(svgEl("text", { x: padL - 8, y: gy + 4, "text-anchor": "end", fill: text, "font-size": 12 }, fmtCompact(tv)));
-    });
+    addAxis(svg, maxV, 3, W, H, padL, padR, padT, padB, data);
 
     var bw = Math.max(1.2, (iw / data.length) * 0.72);
     data.forEach(function (pt, i) {
@@ -206,16 +209,6 @@
         rx: Math.min(2, bw / 2), fill: accent, opacity: pt.est ? 0.35 : 0.85
       }, svgEl("title", {}, fmtDate(pt.date, "medium") + ": " + (pt.est ? "≈" : "") + fmtNum(pt.v))));
     });
-
-    var nLabels = Math.min(5, data.length);
-    for (var k = 0; k < nLabels; k++) {
-      var i = Math.round((k / (nLabels - 1 || 1)) * (data.length - 1));
-      svg.appendChild(svgEl("text", {
-        x: padL + (i / data.length) * iw, y: H - 8,
-        "text-anchor": k === 0 ? "start" : k === nLabels - 1 ? "end" : "middle",
-        fill: text, "font-size": 12
-      }, fmtDate(data[i].date, "medium")));
-    }
     container.appendChild(svg);
   }
 
