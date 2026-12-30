@@ -173,27 +173,37 @@
     });
   }
 
-  function barChart(container, series) {
+  function barChart(container, series, mode, range) {
     container.innerHTML = "";
     if (!series.length) return;
 
-    var data = series;
-    if (series.length > 220) {
+    var tail = series.slice(-14), tailAvg = tail.reduce(function(p, c) { return p + c.v }, 0) / tail.length, lastEst = 0;
+    var data = sliceRange(series, range);
+    if (mode == "weekly" || mode == "monthly" || mode == "yearly") {
+      var sliceOffset = series.length - data.length, first = new Date(Date.parse(data[0].date + "T00:00:00Z"));
       data = [];
-      for (var i = 0; i < series.length; i += 7) {
-        var chunk = series.slice(i, i + 7);
+      var chunkOffset = mode == "weekly" ? first.getUTCDay() :
+        mode == "monthly" ? first.getUTCDate() - 1 :
+        mode == "yearly" ? dayDiff(first.getUTCFullYear() + '-01-01', series[0].date) : 0;
+      for (var i = sliceOffset - chunkOffset, j = 0, len = 0; i < series.length; i += len, j++, chunkOffset = 0) {
+        len = mode == "weekly" ? 7 :
+          mode == "monthly" ? new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + j + 1, 0)).getUTCDate() :
+          mode == "yearly" ? dayDiff(first.getUTCFullYear() + j + '-01-01', first.getUTCFullYear() + j + 1 + '-01-01') : 0;
+        var chunk = series.slice(Math.max(i, 0), i + len);
+        var val = chunk.reduce(function (a, b) { return a + b.v; }, 0);
         data.push({
-          date: chunk[chunk.length - 1].date,
-          v: chunk.reduce(function (a, b) { return a + b.v; }, 0),
+          date: chunk[0].date,
+          v: val,
           est: chunk.some(function (p) { return p.est; })
         });
+        lastEst = val + tailAvg * (len - (chunkOffset + chunk.length));
       }
     }
 
     var W = 900, H = 300, padL = 54, padR = 14, padT = 10, padB = 28;
     var iw = W - padL - padR, ih = H - padT - padB;
     var accent = cssVar("--chart-accent2"), grid = cssVar("--chart-grid"), text = cssVar("--chart-text");
-    var maxV = Math.max.apply(null, data.map(function (d) { return d.v; }));
+    var maxV = Math.max(lastEst, Math.max.apply(null, data.map(function (d) { return d.v; })));
 
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "class": "chart",
       style: { width: "100%", height: "auto", display: "block" } });
@@ -203,11 +213,13 @@
     var bw = Math.max(1.2, (iw / data.length) * 0.72);
     data.forEach(function (pt, i) {
       var bx = padL + (i / data.length) * iw + ((iw / data.length) - bw) / 2;
-      var bh = (pt.v / (maxV || 1)) * ih;
-      svg.appendChild(svgEl("rect", {
-        x: bx, y: padT + ih - bh, width: bw, height: Math.max(0, bh),
-        rx: Math.min(2, bw / 2), fill: accent, opacity: pt.est ? 0.35 : 0.85
-      }, svgEl("title", {}, fmtDate(pt.date, "medium") + ": " + (pt.est ? "≈" : "") + fmtNum(pt.v))));
+      for (var j = i == data.length - 1 && lastEst > pt.v ? 0 : 1; j < 2; j++) {
+        var val = (j == 0 ? lastEst : pt.v), bh = val / (maxV || 1) * ih;
+        svg.appendChild(svgEl("rect", {
+          x: bx, y: padT + ih - bh, width: bw, height: Math.max(0, bh),
+          rx: Math.min(2, bw / 2), fill: accent, opacity: pt.est || j == 0 ? 0.35 : 0.85
+        }, svgEl("title", {}, fmtDate(pt.date, "medium") + ": " + (pt.est || j == 0 ? "≈" : "") + fmtNum(val))));
+      }
     });
     container.appendChild(svg);
   }
@@ -289,10 +301,9 @@
     if (!ROWS) return;
     document.getElementById("chart-title").textContent = selLabel + " — " + (I18N.mode[seg.mode] || "");
     var box = document.getElementById("main-chart");
-    var data = sliceRange(seg.mode === "cum" ? series(selKey) : dailySeries(selKey), seg.range);
-    if (!data.length) box.textContent = I18N.noData;
-    else if (seg.mode === "cum") areaChart(box, data);
-    else barChart(box, data);
+    if (ROWS.length < 2) box.textContent = I18N.noData;
+    else if (seg.mode === "cum") areaChart(box, sliceRange(series(selKey), seg.range));
+    else barChart(box, dailySeries(selKey), seg.mode, seg.range);
   }
 
   function renderSparklines() {
@@ -309,12 +320,22 @@
     document.getElementById(attr + "-seg").querySelectorAll('button')
       .forEach(function (e) { e.setAttribute("aria-pressed", e.dataset[attr] == value ? "true" : "false"); });
     seg[attr] = value;
-    renderChart();
   }
   document.querySelector("#trends .panel-head").addEventListener("click", function (ev) {
     var id = (ev.target.parentNode.id || "").split("-"), attr = id[0], value = ev.target.dataset[attr];
     if (id[1] != "seg") return;
     setSegValue(attr, value);
+    var modeMap = {'daily':1, 'weekly':7, 'monthly':30, 'yearly':365}, modes = Object.keys(modeMap), modeIdx = modes.indexOf(seg.mode);
+    var rangeMap = {'30':30, '90':90, '1y':365, 'all':1500}, ranges = Object.keys(rangeMap), rangeIdx = ranges.indexOf(seg.range);
+    if (modeIdx != -1 && rangeIdx != -1) {
+      while (attr == "range" && modeIdx > 0 && rangeMap[ranges[rangeIdx]] / modeMap[modes[modeIdx]] < 4) --modeIdx;
+      while (attr == "range" && modeIdx < modes.length-1 && rangeMap[ranges[rangeIdx]] / modeMap[modes[modeIdx]] > 200) ++modeIdx;
+      while (attr == "mode" && rangeIdx > 0 && rangeMap[ranges[rangeIdx]] / modeMap[modes[modeIdx]] > 200) --rangeIdx;
+      while (attr == "mode" && rangeIdx < ranges.length-1 && rangeMap[ranges[rangeIdx]] / modeMap[modes[modeIdx]] < 4) ++rangeIdx;
+      setSegValue("mode", modes[modeIdx]);
+      setSegValue("range", ranges[rangeIdx]);
+    }
+    renderChart();
   });
 
   /* stat cards select the chart category */

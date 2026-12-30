@@ -14,6 +14,9 @@
   equipment-total-label: Pieces of equipment
   mode-cumulative-label: Cumulative
   mode-daily-label: Daily
+  mode-weekly-label: Weekly
+  mode-monthly-label: Monthly
+  mode-yearly-label: Yearly
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -119,6 +122,9 @@
   equipment-total-label: Pieces of equipment
   mode-cumulative-label: Cumulative
   mode-daily-label: Daily
+  mode-weekly-label: Weekly
+  mode-monthly-label: Monthly
+  mode-yearly-label: Yearly
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -224,6 +230,9 @@
   equipment-total-label: Pièces d'équipement
   mode-cumulative-label: Cumulé
   mode-daily-label: Quotidien
+  mode-weekly-label: Hebdomadaire
+  mode-monthly-label: Mensuel
+  mode-yearly-label: Annuel
   range-30-label: 30 jours
   range-90-label: 90 jours
   range-1y-label: 1 an
@@ -329,6 +338,9 @@
   equipment-total-label: Ausrüstungsgegenstände
   mode-cumulative-label: Kumuliert
   mode-daily-label: Täglich
+  mode-weekly-label: Wöchentlich
+  mode-monthly-label: Monatlich
+  mode-yearly-label: Jährlich
   range-30-label: 30 Tage
   range-90-label: 90 Tage
   range-1y-label: 1 Jahr
@@ -434,6 +446,9 @@
   equipment-total-label: Одиниць техніки
   mode-cumulative-label: Накопичено
   mode-daily-label: Щоденно
+  mode-weekly-label: Щотижневий
+  mode-monthly-label: Щомісячний
+  mode-yearly-label: Щорічний
   range-30-label: 30 днів
   range-90-label: 90 днів
   range-1y-label: 1 рік
@@ -539,6 +554,9 @@
   equipment-total-label: Единиц техники
   mode-cumulative-label: Накоплено
   mode-daily-label: Ежедневно
+  mode-weekly-label: Еженедельно
+  mode-monthly-label: Ежемесячно
+  mode-yearly-label: Ежегодно
   range-30-label: 30 дней
   range-90-label: 90 дней
   range-1y-label: 1 год
