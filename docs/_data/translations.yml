@@ -12,8 +12,8 @@
   past7-label: past 7 days
   past30-label: past 30 days
   equipment-total-label: Pieces of equipment
-  cumulative-label: Cumulative
-  daily-label: Daily
+  mode-cumulative-label: Cumulative
+  mode-daily-label: Daily
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -117,8 +117,8 @@
   past7-label: past 7 days
   past30-label: past 30 days
   equipment-total-label: Pieces of equipment
-  cumulative-label: Cumulative
-  daily-label: Daily
+  mode-cumulative-label: Cumulative
+  mode-daily-label: Daily
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -222,8 +222,8 @@
   past7-label: 7 derniers jours
   past30-label: 30 derniers jours
   equipment-total-label: Pièces d'équipement
-  cumulative-label: Cumulé
-  daily-label: Quotidien
+  mode-cumulative-label: Cumulé
+  mode-daily-label: Quotidien
   range-30-label: 30 jours
   range-90-label: 90 jours
   range-1y-label: 1 an
@@ -327,8 +327,8 @@
   past7-label: letzte 7 Tage
   past30-label: letzte 30 Tage
   equipment-total-label: Ausrüstungsgegenstände
-  cumulative-label: Kumuliert
-  daily-label: Täglich
+  mode-cumulative-label: Kumuliert
+  mode-daily-label: Täglich
   range-30-label: 30 Tage
   range-90-label: 90 Tage
   range-1y-label: 1 Jahr
@@ -432,8 +432,8 @@
   past7-label: за 7 днів
   past30-label: за 30 днів
   equipment-total-label: Одиниць техніки
-  cumulative-label: Накопичено
-  daily-label: Щоденно
+  mode-cumulative-label: Накопичено
+  mode-daily-label: Щоденно
   range-30-label: 30 днів
   range-90-label: 90 днів
   range-1y-label: 1 рік
@@ -537,8 +537,8 @@
   past7-label: за 7 дней
   past30-label: за 30 дней
   equipment-total-label: Единиц техники
-  cumulative-label: Накоплено
-  daily-label: Ежедневно
+  mode-cumulative-label: Накоплено
+  mode-daily-label: Ежедневно
   range-30-label: 30 дней
   range-90-label: 90 дней
   range-1y-label: 1 год
