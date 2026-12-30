@@ -188,7 +188,7 @@ h2.sec { font-size: 21px; margin: 0 0 16px; letter-spacing: -.01em; }
   box-shadow: var(--shadow); font-size: 12.5px; display: flex; flex-direction: column;
 }
 .chart-tip strong { font-family: var(--font-mono); font-size: 14px; }
-.chart-tip span { color: var(--text-2); }
+.chart-tip span { display: inline-block; color: var(--text-2); }
 #main-chart { min-height: 180px; }
 
 /* ---------- historical comparison ---------- */
