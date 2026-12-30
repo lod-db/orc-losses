@@ -297,7 +297,7 @@
     var s = series(key), out = [];
     for (var i = 1; i < s.length; i++) {
       out.push({
-        date: s[i].date,
+        date: s[i - 1].date,
         v: Math.max(0, s[i].v - s[i - 1].v),
         est: !!(s[i].est || s[i - 1].est)
       });
