@@ -412,8 +412,10 @@
         window.UWL = {
             locale: "{{ lang.slug }}",
             i18n: {
-                cumulative: {{ lang.cumulative-label | jsonify }},
-                daily: {{ lang.daily-label | jsonify }},
+                mode: {
+                    cum: {{ lang.cumulative-label | jsonify }},
+                    daily: {{ lang.daily-label | jsonify }}
+                },
                 noData: {{ lang.chart-no-data-label | jsonify }},
                 title: {{ lang.title | jsonify }},
                 description: {{ lang.description | jsonify }}
