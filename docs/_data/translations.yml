@@ -3,6 +3,7 @@
   ugvs-label: Unmanned Ground Vehicles
   not-reported-label: Not reported
   chart-no-data-label: No reported data for this view
+  chart-estimate-label: Estimate based on trend from latest 2 weeks
   page: /
   number-separator: ","
   tagline: Daily-updated tracker of Russian personnel and equipment losses, from official reports of Ukraine's Ministry of Defense and General Staff.
@@ -14,6 +15,9 @@
   equipment-total-label: Pieces of equipment
   mode-cumulative-label: Cumulative
   mode-daily-label: Daily
+  mode-weekly-label: Weekly
+  mode-monthly-label: Monthly
+  mode-yearly-label: Yearly
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -108,6 +112,7 @@
   ugvs-label: Unmanned Ground Vehicles
   not-reported-label: Not reported
   chart-no-data-label: No reported data for this view
+  chart-estimate-label: Estimate based on trend from latest 2 weeks
   page: /uk
   number-separator: ","
   tagline: Daily-updated tracker of Russian personnel and equipment losses, from official reports of Ukraine's Ministry of Defence and General Staff.
@@ -119,6 +124,9 @@
   equipment-total-label: Pieces of equipment
   mode-cumulative-label: Cumulative
   mode-daily-label: Daily
+  mode-weekly-label: Weekly
+  mode-monthly-label: Monthly
+  mode-yearly-label: Yearly
   range-30-label: 30 days
   range-90-label: 90 days
   range-1y-label: 1 yr
@@ -213,6 +221,7 @@
   ugvs-label: Véhicules terrestres sans pilote
   not-reported-label: Non communiqué
   chart-no-data-label: Aucune donnée publiée pour cette vue
+  chart-estimate-label: Estimation fondée sur la tendance des deux dernières semaines
   page: /fr
   number-separator: " "
   tagline: Suivi quotidien des pertes russes en personnel et en équipement, d'après les rapports officiels du ministère de la Défense et de l'état-major des forces armées de l'Ukraine.
@@ -224,6 +233,9 @@
   equipment-total-label: Pièces d'équipement
   mode-cumulative-label: Cumulé
   mode-daily-label: Quotidien
+  mode-weekly-label: Hebdomadaire
+  mode-monthly-label: Mensuel
+  mode-yearly-label: Annuel
   range-30-label: 30 jours
   range-90-label: 90 jours
   range-1y-label: 1 an
@@ -318,6 +330,7 @@
   ugvs-label: Unbemannte Bodenfahrzeuge
   not-reported-label: Nicht gemeldet
   chart-no-data-label: Keine gemeldeten Daten für diese Ansicht
+  chart-estimate-label: Schätzung basierend auf dem Trend der letzten zwei Wochen
   page: /de
   number-separator: "."
   tagline: Täglich aktualisierte Übersicht der russischen Verluste an Personal und Ausrüstung, nach offiziellen Berichten des Verteidigungsministeriums der Ukraine und des Generalstabs der ukrainischen Streitkräfte.
@@ -329,6 +342,9 @@
   equipment-total-label: Ausrüstungsgegenstände
   mode-cumulative-label: Kumuliert
   mode-daily-label: Täglich
+  mode-weekly-label: Wöchentlich
+  mode-monthly-label: Monatlich
+  mode-yearly-label: Jährlich
   range-30-label: 30 Tage
   range-90-label: 90 Tage
   range-1y-label: 1 Jahr
@@ -423,6 +439,7 @@
   ugvs-label: Безпілотні наземні апарати
   not-reported-label: Не повідомлено
   chart-no-data-label: Немає опублікованих даних для цього подання
+  chart-estimate-label: Оцінка на основі тенденції за останні 2 тижні
   page: /ua
   number-separator: " "
   tagline: Щоденний трекер втрат Росії в живій силі та техніці за офіційними звітами Міністерства оборони України та Генерального штабу Збройних сил України.
@@ -434,6 +451,9 @@
   equipment-total-label: Одиниць техніки
   mode-cumulative-label: Накопичено
   mode-daily-label: Щоденно
+  mode-weekly-label: Щотижневий
+  mode-monthly-label: Щомісячний
+  mode-yearly-label: Щорічний
   range-30-label: 30 днів
   range-90-label: 90 днів
   range-1y-label: 1 рік
@@ -528,6 +548,7 @@
   ugvs-label: Беспилотные наземные аппараты
   not-reported-label: Не сообщалось
   chart-no-data-label: Нет опубликованных данных для этого представления
+  chart-estimate-label: Оценка на основе тенденции за последние 2 недели
   page: /ru
   number-separator: " "
   tagline: Ежедневно обновляемый трекер потерь России в живой силе и технике по официальным отчётам Министерства обороны Украины и Генерального штаба Вооружённых сил Украины.
@@ -539,6 +560,9 @@
   equipment-total-label: Единиц техники
   mode-cumulative-label: Накоплено
   mode-daily-label: Ежедневно
+  mode-weekly-label: Еженедельно
+  mode-monthly-label: Ежемесячно
+  mode-yearly-label: Ежегодно
   range-30-label: 30 дней
   range-90-label: 90 дней
   range-1y-label: 1 год

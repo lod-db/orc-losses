@@ -276,9 +276,12 @@ footer.site ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6p
   .hist-nums { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; text-align: left; }
 }
 @media (max-width: 560px) {
+  .wrap { padding: 0 10px; }
+  .panel { padding: 10px 12px; }
   .hero-side { grid-template-columns: 1fr; }
   .stat .spark-box { width: 70px; }
   .brand-text { font-size: 15px; white-space: normal; line-height: 1.15; }
+  .seg button { padding: 6px 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

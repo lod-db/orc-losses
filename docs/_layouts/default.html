@@ -268,6 +268,9 @@
                     <div class="seg" id="mode-seg" role="group">
                         <button type="button" data-mode="cum" aria-pressed="true">{{ lang.mode-cumulative-label }}</button>
                         <button type="button" data-mode="daily" aria-pressed="false">{{ lang.mode-daily-label }}</button>
+                        <button type="button" data-mode="weekly" aria-pressed="false">{{ lang.mode-weekly-label }}</button>
+                        <button type="button" data-mode="monthly" aria-pressed="false">{{ lang.mode-monthly-label }}</button>
+                        <button type="button" data-mode="yearly" aria-pressed="false">{{ lang.mode-yearly-label }}</button>
                     </div>
                     <div class="seg" id="range-seg" role="group">
                         <button type="button" data-range="30" aria-pressed="false">{{ lang.range-30-label }}</button>
@@ -414,9 +417,13 @@
             i18n: {
                 mode: {
                     cum: {{ lang.mode-cumulative-label | jsonify }},
-                    daily: {{ lang.mode-daily-label | jsonify }}
+                    daily: {{ lang.mode-daily-label | jsonify }},
+                    weekly: {{ lang.mode-weekly-label | jsonify }},
+                    monthly: {{ lang.mode-monthly-label | jsonify }},
+                    yearly: {{ lang.mode-yearly-label | jsonify }}
                 },
                 noData: {{ lang.chart-no-data-label | jsonify }},
+                estimate: {{ lang.chart-estimate-label | jsonify }},
                 title: {{ lang.title | jsonify }},
                 description: {{ lang.description | jsonify }}
             }
