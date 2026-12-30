@@ -253,7 +253,7 @@
                     aria-pressed="{% if cat.key == 'personnel' %}true{% else %}false{% endif %}">
                     <span class="stat-top">{% include icon.html name=cat.icon size=20 %}<span>{{ lang[cat.label] }}</span></span>
                     <span class="stat-num">{% if v != nil %}{% include fmt-number.html number=v sep=sep %}{% else %}<span aria-label="{{ lang.not-reported-label }}">—</span>{% endif %}</span>
-                    <span class="stat-delta">{% if v == nil or pv == nil %}{{ lang.not-reported-label }}{% else %}{% if d1 > 0 %}+{% include fmt-number.html number=d1 sep=sep %}{% else %}±0{% endif %} <i>{{ lang.today-label }}</i>{% endif %}</span>
+                    <span class="stat-delta">{% if v == nil or pv == nil %}{{ lang.not-reported-label }}{% elsif d1 != 0 %}{% if d1 > 0 %}+{% include fmt-number.html number=d1 sep=sep %}{% else %}±0{% endif %} <i>{{ lang.today-label }}</i>{% endif %}</span>
                     <span class="spark-box" role="presentation"></span>
                 </button>
                 {% endfor %}
